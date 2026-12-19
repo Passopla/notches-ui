@@ -1,0 +1,62 @@
+/* Notches tokens. Override any of them on :root, on a theme selector, or on
+   a single frame: <NotchFrame className="[--notch-gap:12px]">. */
+:root {
+  /* Colour: light */
+  --notch-frame: #09090b;
+  --notch-panel: #f9fafb;
+  --notch-panel-foreground: #09090b;
+  --notch-control: #ffffff;
+  --notch-control-hover: #e4e4e7;
+  --notch-control-foreground: #09090b;
+  --notch-control-hover-foreground: #09090b;
+  --notch-accent: #15803d;
+  --notch-accent-foreground: #ffffff;
+
+  /* Shape: any CSS length */
+  --notch-thickness: 10px;
+  --notch-gap: 8px;
+  --notch-radius: 22px;
+  /* Corners of buttons and control strips: 0 for square. The frame follows them. */
+  --notch-control-radius: 9999px;
+
+  /* Motion: for controls that fold, slide or grow. The frame follows them. */
+  --notch-duration: 420ms;
+  --notch-ease: cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.dark {
+  --notch-frame: #ffffff;
+  --notch-panel: #000000;
+  --notch-panel-foreground: #fafafa;
+  --notch-control: #09090b;
+  --notch-control-hover: #27272a;
+  --notch-control-foreground: #ffffff;
+  --notch-control-hover-foreground: #ffffff;
+  --notch-accent: #22c55e;
+  --notch-accent-foreground: #09090b;
+}
+
+@media (max-width: 540px) {
+  :root {
+    --notch-thickness: 6px;
+    --notch-gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --notch-duration: 0ms;
+  }
+}
+
+@theme inline {
+  --color-notch-frame: var(--notch-frame);
+  --color-notch-panel: var(--notch-panel);
+  --color-notch-panel-foreground: var(--notch-panel-foreground);
+  --color-notch-control: var(--notch-control);
+  --color-notch-control-hover: var(--notch-control-hover);
+  --color-notch-control-foreground: var(--notch-control-foreground);
+  --color-notch-control-hover-foreground: var(--notch-control-hover-foreground);
+  --color-notch-accent: var(--notch-accent);
+  --color-notch-accent-foreground: var(--notch-accent-foreground);
+}

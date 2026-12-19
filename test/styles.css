@@ -1,0 +1,3 @@
+@import "tailwindcss" source("..");
+@import "../registry/notch/styles/notch.css";
+@custom-variant dark (&:is(.dark *));

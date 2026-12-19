@@ -1,0 +1,73 @@
+{
+  "name": "notches",
+  "version": "0.1.0",
+  "description": "A React frame whose edge curves around the controls sitting in it.",
+  "license": "MIT",
+  "author": "Amanzi Connexions",
+  "homepage": "https://ui.amanziconnexions.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Passopla/notches-ui.git",
+    "directory": "packages/notches"
+  },
+  "bugs": "https://github.com/Passopla/notches-ui/issues",
+  "keywords": [
+    "react",
+    "tailwindcss",
+    "shadcn",
+    "shadcn-registry",
+    "components",
+    "ui",
+    "frame",
+    "notch",
+    "layout",
+    "mcp"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "bin": {
+    "notches": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./geometry": {
+      "types": "./dist/geometry.d.ts",
+      "default": "./dist/geometry.js"
+    },
+    "./notch.css": "./dist/notch.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "radix-ui": "^1.9.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "npm run build"
+  }
+}
