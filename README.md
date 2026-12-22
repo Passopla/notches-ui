@@ -3,7 +3,7 @@
 React components with an edge that curves around whatever you put in it. Drop a button into the frame and the frame bends round it, like a notch.
 https://ui.amanziconnexions.com
 
-<img width="960" alt="The Notches home page with Blur on, the pointer blurring the title" src=".github/readme/home-blur.gif" />
+<img width="800" alt="Adding controls to the Notches home page and dragging them along the edge while the frame reshapes around them" src=".github/readme/home-play.gif" />
 
 ## What It Does
 
@@ -18,6 +18,7 @@ Notches draws the edge of a frame or a tile as one SVG path. Controls sit in slo
 **Notch Button**, **Notch Tabs** and **Notch Menu**: controls shaped to sit in a notch.
 
 **Notch Hover**: a circle of blur that follows the pointer inside the frame and blurs only the text. Hardest in the middle, gone at the rim. On the home page, turn on Blur and move over the title.
+<img width="960" alt="The Notches home page with Blur on, the pointer blurring the title" src=".github/readme/home-blur.gif" />
 
 ### Layouts
 
