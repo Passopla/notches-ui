@@ -1,6 +1,6 @@
 {
   "name": "notches",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A React frame whose edge curves around the controls sitting in it.",
   "license": "MIT",
   "author": "Amanzi Connexions",
@@ -28,7 +28,7 @@
     "*.css"
   ],
   "bin": {
-    "notches": "./dist/cli.mjs"
+    "notches": "dist/cli.mjs"
   },
   "exports": {
     ".": {

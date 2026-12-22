@@ -3,6 +3,7 @@
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
+import { useNotchEdge } from '@/registry/notch/lib/notch-edge';
 import { notchPlacements, useNotchControl, useNotchOutline, type NotchPlacement } from '@/registry/notch/lib/notch-react';
 import type { NotchTracker } from '@/registry/notch/lib/notch-tracker';
 
@@ -59,14 +60,20 @@ export const NotchTile = React.forwardRef<HTMLDivElement, React.ComponentPropsWi
 export const NotchTileContent = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
   function NotchTileContent({ className, ...props }, ref) {
     const { content } = useTile('NotchTileContent');
+    const edge = useNotchEdge('in');
     React.useImperativeHandle(ref, () => content.current!, [content]);
     return (
-      <div
-        ref={content}
-        data-slot="notch-tile-content"
-        className={cn('box-border min-h-0 flex-1 rounded-(--notch-radius) bg-notch-panel p-6 text-notch-panel-foreground', className)}
-        {...props}
-      />
+      // Only there to carry the blur, which has to come after the clipping. Not a box until then.
+      <div className={edge.url ? 'flex min-h-0 min-w-0 flex-1 flex-col' : 'contents'} style={{ filter: edge.url }}>
+        <div
+          ref={content}
+          data-slot="notch-tile-content"
+          className={cn('box-border min-h-0 flex-1 rounded-(--notch-radius) bg-notch-panel p-6 text-notch-panel-foreground', className)}
+          {...props}
+        />
+        {edge.probes}
+        {edge.filter && <svg aria-hidden="true" className="absolute size-0">{edge.filter}</svg>}
+      </div>
     );
   },
 );

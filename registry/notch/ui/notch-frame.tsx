@@ -4,7 +4,8 @@ import * as React from 'react';
 
 import { cn } from '@/lib/utils';
 import { cutOut } from '@/registry/notch/lib/build-notch-path';
-import { notchPlacements, useNotchControl, useNotchOutline, type NotchPlacement } from '@/registry/notch/lib/notch-react';
+import { useNotchEdge } from '@/registry/notch/lib/notch-edge';
+import { notchPlacements, useIsomorphicLayoutEffect, useNotchControl, useNotchOutline, type NotchPlacement } from '@/registry/notch/lib/notch-react';
 import type { NotchTracker } from '@/registry/notch/lib/notch-tracker';
 
 const FrameContext = React.createContext<NotchTracker | null>(null);
@@ -26,18 +27,27 @@ export function useNotchFrame() {
 
 /**
  * A frame whose inner edge curves around every `NotchSlot` inside it. It fills
- * whatever size you give it. Thickness, gap, radius and colour are CSS tokens.
+ * whatever size you give it. Thickness, gap, radius, blur and colour are CSS tokens.
  */
 export const NotchFrame = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
   function NotchFrame({ className, children, ...props }, ref) {
     const root = React.useRef<HTMLDivElement>(null);
     const svg = React.useRef<SVGSVGElement>(null);
     const path = React.useRef<SVGPathElement>(null);
+    const halo = React.useRef<SVGPathElement>(null);
+    const shape = React.useRef('');
+    const edge = useNotchEdge('out');
     const { tracker, probes } = useNotchOutline(() => ({
       root: root.current!,
       box: svg.current!,
-      draw: (panel, width, height) => path.current!.setAttribute('d', cutOut(panel, width, height)),
+      draw: (panel, width, height) => {
+        path.current!.setAttribute('d', cutOut(panel, width, height));
+        // Drawn well past the box, so only the inner edge blurs.
+        shape.current = `M-200,-200 H${width + 200} V${height + 200} H-200 Z ${panel}`;
+        halo.current?.setAttribute('d', shape.current);
+      },
     }));
+    useIsomorphicLayoutEffect(() => halo.current?.setAttribute('d', shape.current), [edge.url]);
 
     React.useImperativeHandle(ref, () => root.current!, []);
 
@@ -52,8 +62,11 @@ export const NotchFrame = React.forwardRef<HTMLDivElement, React.ComponentPropsW
           {children}
           <svg ref={svg} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 size-full">
             <path ref={path} fillRule="evenodd" className="fill-notch-frame" />
+            {edge.filter}
+            {edge.url && <path ref={halo} fillRule="evenodd" filter={edge.url} />}
           </svg>
           {probes}
+          {edge.probes}
         </div>
       </FrameContext.Provider>
     );

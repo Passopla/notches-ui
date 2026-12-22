@@ -67,7 +67,7 @@ export function QuestionCard({ questions = sample, className }: { questions?: Qu
                     onClick={() => { setPicked(i); if (i === question.answer) setScore(score + 1); }}
                     className={cn(
                       'flex min-h-13 w-full cursor-pointer items-center justify-between gap-4 rounded-full border-2 border-current/15 px-5 py-2 text-left font-medium transition-colors outline-none hover:border-current/50 focus-visible:border-current disabled:cursor-default disabled:hover:border-current/15',
-                      right && 'border-transparent bg-notch-accent text-notch-accent-foreground disabled:hover:border-transparent',
+                      right && 'border-current bg-notch-accent text-notch-accent-foreground disabled:hover:border-current',
                       wrong && 'border-current/60 disabled:hover:border-current/60',
                     )}
                   >

@@ -29,51 +29,53 @@ const colors = (
   accent, 'accent-foreground': accentForeground,
 });
 
+// Apart from Mono, a hovered control swaps its two colours.
 export const themes: Theme[] = [
   {
+    // Its accent is the panel colour, so on a panel anything in the accent needs an outline.
     name: 'mono',
     title: 'Mono',
-    light: colors('#09090b', '#f9fafb', '#09090b', '#ffffff', '#e4e4e7', '#09090b', '#15803d', '#ffffff'),
-    dark: colors('#ffffff', '#000000', '#fafafa', '#09090b', '#27272a', '#ffffff', '#22c55e', '#09090b'),
+    light: colors('#09090b', '#f9fafb', '#09090b', '#ffffff', '#e4e4e7', '#09090b', '#f9fafb', '#09090b'),
+    dark: colors('#ffffff', '#000000', '#fafafa', '#09090b', '#27272a', '#ffffff', '#09090b', '#ffffff'),
   },
   {
-    // Hovering a control swaps its red and white, in a different red from the current page.
+    // One red. Dark only swaps the panel: softer text in this red is too faint on black, so it is white there.
     name: 'signal',
     title: 'Signal',
-    light: colors('#eb0000', '#ffffff', '#eb0000', '#ffffff', '#b30000', '#eb0000', '#ff6a5c', '#17140a', '#ffffff'),
-    dark: colors('#ff3b3b', '#0d0d0d', '#ff5c5c', '#0d0d0d', '#ff8a8a', '#ff5c5c', '#ff6a5c', '#17140a', '#0d0d0d'),
+    light: colors('#eb0000', '#ffffff', '#eb0000', '#ffffff', '#eb0000', '#eb0000', '#fcfcfc', '#eb0000', '#ffffff'),
+    dark: colors('#eb0000', '#0d0d0d', '#ffffff', '#ffffff', '#eb0000', '#eb0000', '#fcfcfc', '#eb0000', '#ffffff'),
   },
   {
     name: 'taxi',
     title: 'Taxi',
-    light: colors('#ffc81f', '#fffdf6', '#17140a', '#17140a', '#3b3522', '#fffdf6', '#b3261e', '#ffffff'),
-    dark: colors('#ffc81f', '#12110d', '#fbf6e6', '#17140a', '#3b3522', '#fffdf6', '#ff6a5c', '#17140a'),
+    light: colors('#ffc81f', '#fffdf6', '#17140a', '#17140a', '#fffdf6', '#fffdf6', '#b3261e', '#ffffff', '#17140a'),
+    dark: colors('#ffc81f', '#12110d', '#fbf6e6', '#17140a', '#fffdf6', '#fffdf6', '#ff6a5c', '#17140a', '#17140a'),
   },
   {
     name: 'jacaranda',
     title: 'Jacaranda',
-    light: colors('#957cd8', '#faf8ff', '#1f1636', '#1f1636', '#3a2c5e', '#faf8ff', '#2f7d4f', '#ffffff'),
-    dark: colors('#a78ce8', '#140e24', '#f3eeff', '#1f1636', '#3a2c5e', '#faf8ff', '#8fe0a8', '#140e24'),
+    light: colors('#957cd8', '#faf8ff', '#1f1636', '#1f1636', '#faf8ff', '#faf8ff', '#2f7d4f', '#ffffff', '#1f1636'),
+    dark: colors('#a78ce8', '#140e24', '#f3eeff', '#1f1636', '#faf8ff', '#faf8ff', '#8fe0a8', '#140e24', '#1f1636'),
   },
   {
-    // Electric blue, yellow controls and hot pink on hover.
+    // Electric blue, yellow controls and a hot pink accent.
     name: 'starburst',
     title: 'Starburst',
-    light: colors('#3d3dff', '#fbfdeb', '#16161a', '#eeff41', '#ff6ef0', '#16161a', '#ff6ef0', '#16161a', '#16161a'),
-    dark: colors('#4a4aff', '#121216', '#f4f6e1', '#eeff41', '#ff6ef0', '#121216', '#ff6ef0', '#121216', '#121216'),
+    light: colors('#3d3dff', '#fbfdeb', '#16161a', '#eeff41', '#16161a', '#16161a', '#ff6ef0', '#16161a', '#eeff41'),
+    dark: colors('#4a4aff', '#121216', '#f4f6e1', '#eeff41', '#121216', '#121216', '#ff6ef0', '#121216', '#eeff41'),
   },
   {
-    // Graphite and warm grey, with highlighter-yellow controls that turn white on hover.
+    // Graphite and warm grey, with highlighter-yellow controls.
     name: 'highlighter',
     title: 'Highlighter',
-    light: colors('#5c5d58', '#e4e3de', '#1b1b19', '#eaff3d', '#ffffff', '#1b1b19', '#eaff3d', '#1b1b19', '#1b1b19'),
-    dark: colors('#3a3b37', '#141513', '#ecebe6', '#eaff3d', '#ecebe6', '#141513', '#eaff3d', '#141513', '#141513'),
+    light: colors('#5c5d58', '#e4e3de', '#1b1b19', '#eaff3d', '#1b1b19', '#1b1b19', '#eaff3d', '#1b1b19', '#eaff3d'),
+    dark: colors('#3a3b37', '#141513', '#ecebe6', '#eaff3d', '#141513', '#141513', '#eaff3d', '#141513', '#eaff3d'),
   },
   {
     name: 'blueprint',
     title: 'Blueprint',
-    light: colors('#1d4fd7', '#f6f9ff', '#0a1a44', '#ffffff', '#dfe8ff', '#0a1a44', '#c2410c', '#ffffff'),
-    dark: colors('#8fb1ff', '#071230', '#eaf0ff', '#0a1a44', '#1c3474', '#ffffff', '#ffb27a', '#071230'),
+    light: colors('#1d4fd7', '#f6f9ff', '#0a1a44', '#ffffff', '#0a1a44', '#0a1a44', '#f6ff00', '#141414', '#ffffff'),
+    dark: colors('#8fb1ff', '#071230', '#eaf0ff', '#0a1a44', '#ffffff', '#ffffff', '#ffb27a', '#071230', '#0a1a44'),
   },
 ];
 
