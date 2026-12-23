@@ -9,6 +9,11 @@ https://ui.amanziconnexions.com
 
 Notches draws the edge of a frame or a tile as one SVG path. Controls sit in slots along that edge, and the path cuts a smooth notch round each one: the corner of the notch follows the control's radius plus a gap, and notches that come too close merge into one. Move, resize or fold a control and the edge redraws.
 
+### Blur
+
+The main effect. Turn `--notch-blur` up from 0 and the frame's edge dissolves, smoothly or into grain, while the rest of the shape stays solid. `--notch-spread` sets how far it reaches and `--notch-grain` how noisy it is, from 0 for a smooth fade to 100 for noise. On the site, the Blur button turns it on.
+<img width="1440" alt="The Notches home page with Blur on: the frame's edge dissolves into grain" src=".github/readme/home-blur.png" />
+
 ### Components
 
 **Notch Frame**: a whole-screen frame with slots on its four sides and corners. The page scrolls underneath.
@@ -17,7 +22,7 @@ Notches draws the edge of a frame or a tile as one SVG path. Controls sit in slo
 
 **Notch Button**, **Notch Tabs** and **Notch Menu**: controls shaped to sit in a notch.
 
-**Notch Hover**: a circle of blur that follows the pointer inside the frame and blurs only the text. Hardest in the middle, gone at the rim. On the home page, turn on Blur and move over the title.
+**Notch Hover**: a separate feature built on Blur. With Blur on, a circle of blur follows the pointer inside the frame and blurs only the text, at the frame's own blur and grain. Hardest in the middle, gone at the rim. Set `--notch-blur-hover: 0` to keep Blur and turn this off.
 <img width="960" alt="The Notches home page with Blur on, the pointer blurring the title" src=".github/readme/home-blur.gif" />
 
 ### Layouts
